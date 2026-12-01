@@ -70,7 +70,8 @@ Pre-push scan of files and commit history: no credentials, API keys, personal me
 | Physical iPhone, airplane mode: translate an excerpt into Albanian | **Pending** |
 | Physical iPhone, airplane mode: complete a tutor conversation | **Pending** |
 | Home Screen launch on a physical iPhone | **Pending** |
-| TestFlight archive / sign / upload | **Not run** — GitHub environment `TestFlight` does not exist yet, and no App Store Connect signing assets are configured. Manual workflow is prepared at `.github/workflows/testflight.yml` (macos-15, `workflow_dispatch` only). Verify CI is unchanged. |
+| Display name **German Translator** + 1024×1024 App Icon | **OK** (Info.plist, pbxproj Debug/Release, AppIcon.png). Rechecked in TestFlight workflow before signing. |
+| TestFlight archive / sign / upload | **Not run** — GitHub App token cannot create environment `TestFlight` (403). Settings → Environments still has zero environments. Signing secrets not on a TestFlight env. |
 
 History was not rewritten. Additive commits on `cursor/german-translator-ios-50c4`. Remote `main` remains `19e0c94`.
 
@@ -93,11 +94,15 @@ Until those pass, treat Apple Speech / Apple Translation / Foundation Models as 
 
 The owner has no Mac. Release builds are meant to run on GitHub-hosted `macos-15` via **Actions → TestFlight → Run workflow**. That job does not run on push or pull request, so the passing Verify workflow stays as-is.
 
+Until this file is on default `main`, the Actions UI will not list TestFlight (GitHub only advertises `workflow_dispatch` from the default branch). Dispatch from the PR branch with `gh workflow run testflight.yml --ref cursor/german-translator-ios-50c4` after the protected environment exists. Do not dispatch just to create the environment: a failed dispatch can create an unprotected `TestFlight` environment.
+
 Bundle ID in the Xcode project: `ai.elionifrroku.GermanTranslator`. Display name: German Translator. `DEVELOPMENT_TEAM` in the project is empty on purpose; the TestFlight job passes the team ID from a secret at archive time.
 
 ### GitHub environment
 
 Create a **protected** environment named `TestFlight` at `https://github.com/elionifrroku-ai/German-Translator/settings/environments` (required reviewers and/or deployment-branch limits). Put the secrets on that environment, not in the PR or chat.
+
+This agent’s GitHub App token received **403** on `PUT /repos/elionifrroku-ai/German-Translator/environments/TestFlight` (`Resource not accessible by integration`). The owner account has admin on the repo and can create the environment in that Settings page. The API listed **zero** environments.
 
 Environment secret names (values never belong in git):
 
@@ -122,3 +127,15 @@ These must exist before the workflow can upload:
 - Internal TestFlight group (workflow default: `App Store Connect Users`)
 
 No TestFlight IPA was uploaded from this agent. After the environment and Apple records exist, run the workflow, then install from the iPhone TestFlight app. Home Screen launch and airplane-mode checks stay pending until that install.
+
+## Tester checklist (physical iPhone)
+
+Home Screen launch and airplane-mode work stay **pending** until a TestFlight (or other signed) install exists. After install, check:
+
+1. **Launch** — icon and name **German Translator** on the Home Screen; app opens to Shtëpia.
+2. **Import** — airplane mode on; import local video/audio or SRT/VTT (or paste a German transcript).
+3. **Transcribe** — German on-device speech (`de-DE`) if the model is installed; otherwise captions/paste still produce a lesson.
+4. **Albanian translation** — Apple Translate de→sq if installed, else the on-device lexicon; confirm Albanian text appears.
+5. **Tutor** — 2–3 typed German answers; Albanian feedback and a German example.
+
+Also confirm Home/Plan show `Versioni … · Ndërtimi …` for the build under test.

@@ -2,7 +2,7 @@
 # Does not run on push/PR. Leaves .github/workflows/verify.yml unchanged.
 name: TestFlight
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       marketing_version:
@@ -41,6 +41,34 @@ jobs:
 
       - name: Show Xcode
         run: xcodebuild -version
+
+      - name: Verify display name and App Icon
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          import struct
+          from pathlib import Path
+          root = Path(".")
+          plist = (root / "GermanTranslator/Info.plist").read_text()
+          if "<key>CFBundleDisplayName</key>" not in plist or "<string>German Translator</string>" not in plist:
+              raise SystemExit("Info.plist CFBundleDisplayName must be German Translator")
+          pbx = (root / "GermanTranslator.xcodeproj/project.pbxproj").read_text()
+          if pbx.count('INFOPLIST_KEY_CFBundleDisplayName = "German Translator"') < 2:
+              raise SystemExit("pbxproj Debug/Release display name must be German Translator")
+          if pbx.count("ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon") < 2:
+              raise SystemExit("pbxproj must use AppIcon asset")
+          icon = root / "GermanTranslator/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          data = icon.read_bytes()
+          if data[:8] != b"\x89PNG\r\n\x1a\n":
+              raise SystemExit("AppIcon.png is not a PNG")
+          w, h = struct.unpack(">II", data[16:24])
+          if (w, h) != (1024, 1024):
+              raise SystemExit(f"AppIcon.png must be 1024x1024, got {w}x{h}")
+          catalog = (root / "GermanTranslator/Assets.xcassets/AppIcon.appiconset/Contents.json").read_text()
+          if "AppIcon.png" not in catalog:
+              raise SystemExit("App icon catalog must reference AppIcon.png")
+          print("Display name German Translator and 1024x1024 AppIcon.png OK")
+          PY
 
       - name: Check signing and upload secrets
         env:
