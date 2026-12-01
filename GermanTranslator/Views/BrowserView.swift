@@ -37,6 +37,7 @@ struct WebKitView: UIViewRepresentable {
 
 #if canImport(AVKit)
 import AVKit
+import CoreMedia
 #endif
 
 struct LocalMediaPlayer: View {
