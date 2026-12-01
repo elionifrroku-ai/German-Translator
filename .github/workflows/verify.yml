@@ -1,0 +1,45 @@
+name: Verify
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  core-tests:
+    name: Swift package tests
+    # ubuntu-latest is 26.04; swift-actions/setup-swift@v2 does not support it.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "6.1.2"
+      - name: Show Swift
+        run: swift --version
+      - name: Run GermanTranslatorCore tests
+        run: swift test --parallel
+
+  xcode-build:
+    name: Xcode scheme build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Build GermanTranslator for generic iOS
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project GermanTranslator.xcodeproj \
+            -scheme GermanTranslator \
+            -destination 'generic/platform=iOS' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build | tee xcodebuild.log
+          if ! grep -E -q 'SwiftCompile|CompileSwiftSources|SwiftDriver' xcodebuild.log; then
+            echo "xcodebuild did not compile Swift sources" >&2
+            exit 1
+          fi
+          echo "Swift compile steps found in xcodebuild log"
