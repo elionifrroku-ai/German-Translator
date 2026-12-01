@@ -69,6 +69,8 @@ Pre-push scan of files and commit history: no credentials, API keys, personal me
 | Physical iPhone, airplane mode: transcribe German on-device | **Pending** |
 | Physical iPhone, airplane mode: translate an excerpt into Albanian | **Pending** |
 | Physical iPhone, airplane mode: complete a tutor conversation | **Pending** |
+| Home Screen launch on a physical iPhone | **Pending** |
+| TestFlight archive / sign / upload | **Not run** — GitHub environment `TestFlight` does not exist yet, and no App Store Connect signing assets are configured. Manual workflow is prepared at `.github/workflows/testflight.yml` (macos-15, `workflow_dispatch` only). Verify CI is unchanged. |
 
 History was not rewritten. Additive commits on `cursor/german-translator-ios-50c4`. Remote `main` remains `19e0c94`.
 
@@ -83,6 +85,40 @@ Run these on a Mac / supported iPhone in **airplane mode** before App Store subm
 3. Complete a 2–3 turn tutor conversation with typed German answers, including Albanian feedback and a German example.
 4. Confirm YouTube/Google discovery and remote playback **fail closed** without internet, while the bundled lesson still runs.
 5. Pause mid-lesson, force-quit, reopen, and confirm excerpt index, step, and timers resume.
-6. On a Mac: `xcodebuild -project GermanTranslator.xcodeproj -scheme GermanTranslator -destination 'generic/platform=iOS' build` and confirm the log contains Swift compile steps, then a signed device install. This Project has **no connected self-hosted Mac or iPhone** — do not treat GitHub Actions as a device install.
+6. After TestFlight upload: install from the iPhone TestFlight app, confirm Home Screen launch, then the airplane-mode checks above. This Project has **no connected self-hosted Mac or iPhone** — Verify’s unsigned `xcodebuild` is not a device install.
 
 Until those pass, treat Apple Speech / Apple Translation / Foundation Models as optional accelerators on top of the bundled offline lesson and imported captions.
+
+## TestFlight (hosted macOS, no personal Mac)
+
+The owner has no Mac. Release builds are meant to run on GitHub-hosted `macos-15` via **Actions → TestFlight → Run workflow**. That job does not run on push or pull request, so the passing Verify workflow stays as-is.
+
+Bundle ID in the Xcode project: `ai.elionifrroku.GermanTranslator`. Display name: German Translator. `DEVELOPMENT_TEAM` in the project is empty on purpose; the TestFlight job passes the team ID from a secret at archive time.
+
+### GitHub environment
+
+Create a **protected** environment named `TestFlight` at `https://github.com/elionifrroku-ai/German-Translator/settings/environments` (required reviewers and/or deployment-branch limits). Put the secrets on that environment, not in the PR or chat.
+
+Environment secret names (values never belong in git):
+
+- `APPLE_TEAM_ID`
+- `APP_STORE_CONNECT_ISSUER_ID`
+- `APP_STORE_CONNECT_KEY_ID`
+- `APP_STORE_CONNECT_PRIVATE_KEY`
+- `IOS_DISTRIBUTION_CERT_P12_BASE64`
+- `IOS_DISTRIBUTION_CERT_PASSWORD`
+- `IOS_APP_STORE_PROVISIONING_PROFILE_BASE64`
+
+### Apple Developer / App Store Connect records
+
+These must exist before the workflow can upload:
+
+- Apple Developer Program team whose 10-character ID matches `APPLE_TEAM_ID`
+- App ID / bundle ID `ai.elionifrroku.GermanTranslator`
+- App Store Connect app record **German Translator** for that bundle ID
+- Apple Distribution certificate (as a .p12, base64 in `IOS_DISTRIBUTION_CERT_P12_BASE64`)
+- App Store Connect provisioning profile for that App ID (base64 `.mobileprovision` in `IOS_APP_STORE_PROVISIONING_PROFILE_BASE64`)
+- App Store Connect API key (Issuer ID, Key ID, `.p8`) with permission to upload builds, stored in the three `APP_STORE_CONNECT_*` secrets
+- Internal TestFlight group (workflow default: `App Store Connect Users`)
+
+No TestFlight IPA was uploaded from this agent. After the environment and Apple records exist, run the workflow, then install from the iPhone TestFlight app. Home Screen launch and airplane-mode checks stay pending until that install.
