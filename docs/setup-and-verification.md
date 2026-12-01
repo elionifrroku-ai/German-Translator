@@ -61,10 +61,10 @@ Pre-push scan of files and commit history: no credentials, API keys, personal me
 | Check | Result |
 |---|---|
 | `swift test` (Swift 6.1.2, Linux x86_64), 1 Dec 2026 ~14:14 Europe/Berlin | **24 tests, 0 failures** (caption parsing, lesson progression, difficulty adaptation, saved progress, CEFR estimates, daily plan, URL timestamps, offline lexicon) |
-| `swift test` after AppVersion + pbxproj/CI wiring | **Pending in this Linux VM** (Swift toolchain not installed here). Two tests added for Albanian version/build formatting. GitHub Actions `ubuntu-24.04` + setup-swift 6.1.2 should run the full package suite. |
-| `xcodebuild` (this VM) | **Pending** — no Mac / Xcode. `project.pbxproj` now lists every app and test Swift file in Sources phases (no empty folder-sync target). |
-| GitHub Actions `Swift package tests` | Previously failed: `ubuntu-latest` = Ubuntu 26.04 broke `setup-swift@v2`. Workflow now pins `ubuntu-24.04`. |
-| GitHub Actions `Xcode scheme build` | Previous macos-15 run reported BUILD SUCCEEDED with no Swift compile (empty `buildPhases`). Workflow now fails if the log has no Swift compile/driver lines. |
+| `swift test` after AppVersion + pbxproj/CI wiring (this Linux VM) | **Not rerun here** — Swift toolchain is not installed on this agent. |
+| GitHub Actions `Swift package tests` (`ubuntu-24.04`, Swift 6.1.2), 1 Dec 2026 ~14:25 Europe/Berlin | **Success** — 26 XCTest cases ran (24 previous + 2 AppVersion). Job [142672238686](https://github.com/elionifrroku-ai/German-Translator/actions/runs/46655926123/job/142672238686). |
+| `xcodebuild` (this VM) | **Pending** — no Mac / Xcode in this Project. |
+| GitHub Actions `Xcode scheme build` (`macos-15`, Xcode 16.4, generic iOS), 1 Dec 2026 ~14:24 Europe/Berlin | **BUILD SUCCEEDED** with `SwiftCompile` of all 25 app Swift files (App, Core, Services, Views), including AppVersion.swift. Job [142672239229](https://github.com/elionifrroku-ai/German-Translator/actions/runs/46655926123/job/142672239229). Not a device install. |
 | Physical iPhone, airplane mode: import local media | **Pending** — no self-hosted Mac or iPhone in this Project |
 | Physical iPhone, airplane mode: transcribe German on-device | **Pending** |
 | Physical iPhone, airplane mode: translate an excerpt into Albanian | **Pending** |
