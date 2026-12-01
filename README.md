@@ -11,7 +11,10 @@ The home-screen and App Store display name is **German Translator**. The interfa
 3. Select the **GermanTranslator** scheme and an iPhone simulator or a physical iPhone (iOS 17+).
 4. Build and run. A fresh install includes the offline lesson **Beim Bäcker am Morgen**.
 
-Full setup, hardware notes, internet vs airplane-mode behavior, and pending device checks: see the project setup document in the Cursor store, or `scripts/verify.sh` in this repository.
+Full setup, model/hardware requirements, internet vs airplane-mode behavior, and pending device checks:
+
+- In this repository: [`docs/setup-and-verification.md`](docs/setup-and-verification.md)
+- Cursor Project store (canonical for this work): `/cursor/stores/self/docs/setup-and-verification.md`
 
 ## What needs internet
 
