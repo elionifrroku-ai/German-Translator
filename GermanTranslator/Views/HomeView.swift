@@ -36,6 +36,10 @@ struct HomeView: View {
                 Text(L10n.airplane)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                Text(AppVersion.albanianLine())
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("\(L10n.versionLabel) dhe \(L10n.buildLabel)")
             }
 
             if let message = store.lastMessage {

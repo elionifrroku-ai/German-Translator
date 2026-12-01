@@ -52,23 +52,27 @@ These work in **airplane mode** once the content is on the phone:
 
 If a pasted link has no accessible transcript, the app does not scrape captions from the network. It tells the learner (in Albanian) to import SRT/VTT, media, or a pasted German transcript.
 
+The home screen and Plan → Cilësimet show **Versioni** and **Ndërtimi** from `CFBundleShortVersionString` / `CFBundleVersion` (Xcode `MARKETING_VERSION` 1.0 and `CURRENT_PROJECT_VERSION` 2). Testers should confirm that line before reporting device results.
+
 ## Verification results (1 Dec 2026, Europe/Berlin)
 
 Pre-push scan of files and commit history: no credentials, API keys, personal media/transcripts, model weights, or Xcode/Swift build artifacts in the published tree.
 
 | Check | Result |
 |---|---|
-| `swift test` (Swift 6.1.2, Linux x86_64), rerun | **24 tests, 0 failures** (caption parsing, lesson progression, difficulty adaptation, saved progress, CEFR estimates, daily plan, URL timestamps, offline lexicon) |
-| Previous Linux `swift test` | 24 tests, 0 failures (unchanged) |
-| `xcodebuild -project GermanTranslator.xcodeproj -scheme GermanTranslator -destination 'generic/platform=iOS' build` | **Pending** — this environment is Linux; Xcode is not installed |
-| Physical iPhone, airplane mode: import local media | **Pending** — no supported iPhone attached |
+| `swift test` (Swift 6.1.2, Linux x86_64), 1 Dec 2026 ~14:14 Europe/Berlin | **24 tests, 0 failures** (caption parsing, lesson progression, difficulty adaptation, saved progress, CEFR estimates, daily plan, URL timestamps, offline lexicon) |
+| `swift test` after AppVersion + pbxproj/CI wiring | **Pending in this Linux VM** (Swift toolchain not installed here). Two tests added for Albanian version/build formatting. GitHub Actions `ubuntu-24.04` + setup-swift 6.1.2 should run the full package suite. |
+| `xcodebuild` (this VM) | **Pending** — no Mac / Xcode. `project.pbxproj` now lists every app and test Swift file in Sources phases (no empty folder-sync target). |
+| GitHub Actions `Swift package tests` | Previously failed: `ubuntu-latest` = Ubuntu 26.04 broke `setup-swift@v2`. Workflow now pins `ubuntu-24.04`. |
+| GitHub Actions `Xcode scheme build` | Previous macos-15 run reported BUILD SUCCEEDED with no Swift compile (empty `buildPhases`). Workflow now fails if the log has no Swift compile/driver lines. |
+| Physical iPhone, airplane mode: import local media | **Pending** — no self-hosted Mac or iPhone in this Project |
 | Physical iPhone, airplane mode: transcribe German on-device | **Pending** |
 | Physical iPhone, airplane mode: translate an excerpt into Albanian | **Pending** |
 | Physical iPhone, airplane mode: complete a tutor conversation | **Pending** |
 
-History was not rewritten. Local branches: `main` (minimal README only) and `cursor/german-translator-ios-50c4` (app).
+History was not rewritten. Additive commits on `cursor/german-translator-ios-50c4`. Remote `main` remains `19e0c94`.
 
-**Pull request:** not opened yet. The GitHub repository exists and is empty. This cloud agent can read it as the repo owner, but `git push` as `cursor[bot]` returns 403, and Cursor `RequestAccess` for this run does not include `elionifrroku-ai/German-Translator`. After that grant, push `main` then `cursor/german-translator-ios-50c4` and open the PR.
+**Pull request:** https://github.com/elionifrroku-ai/German-Translator/pull/1
 
 ## Checks that remain pending
 
@@ -79,6 +83,6 @@ Run these on a Mac / supported iPhone in **airplane mode** before App Store subm
 3. Complete a 2–3 turn tutor conversation with typed German answers, including Albanian feedback and a German example.
 4. Confirm YouTube/Google discovery and remote playback **fail closed** without internet, while the bundled lesson still runs.
 5. Pause mid-lesson, force-quit, reopen, and confirm excerpt index, step, and timers resume.
-6. `xcodebuild -project GermanTranslator.xcodeproj -scheme GermanTranslator -destination 'generic/platform=iOS' build` on a Mac, then a device install.
+6. On a Mac: `xcodebuild -project GermanTranslator.xcodeproj -scheme GermanTranslator -destination 'generic/platform=iOS' build` and confirm the log contains Swift compile steps, then a signed device install. This Project has **no connected self-hosted Mac or iPhone** — do not treat GitHub Actions as a device install.
 
 Until those pass, treat Apple Speech / Apple Translation / Foundation Models as optional accelerators on top of the bundled offline lesson and imported captions.

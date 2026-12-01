@@ -56,5 +56,7 @@ enum L10n {
     static let planIntro = "Katër blloqe nga 12 minuta, tre pushime nga 2 minuta, gjashtë minuta përsëritje. 60% dëgjim, 40% përgjigje."
     static let settingsTitle = "Cilësimet"
     static let preferredLevel = "Niveli i preferuar"
+    static let versionLabel = "Versioni"
+    static let buildLabel = "Ndërtimi"
     static let aboutHardware = "Hardueri i këshilluar: iPhone me iOS 17 ose më të ri. Foundation Models kërkon Apple Intelligence ku ofrohet. Speech dhe Translation në pajisje varen nga gjuha e shkarkuar në Settings."
 }

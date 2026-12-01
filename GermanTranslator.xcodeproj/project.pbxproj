@@ -3,8 +3,46 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 56;
 	objects = {
+
+/* Begin PBXBuildFile section */
+		8A2100000000000000000065 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000064 /* AppStore.swift */; };
+		8A2100000000000000000067 /* GermanTranslatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000066 /* GermanTranslatorApp.swift */; };
+		8A2100000000000000000069 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000068 /* L10n.swift */; };
+		8A210000000000000000006B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000006A /* Theme.swift */; };
+		8A210000000000000000006D /* AppVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000006C /* AppVersion.swift */; };
+		8A210000000000000000006F /* BundledLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000006E /* BundledLesson.swift */; };
+		8A2100000000000000000071 /* CEFREstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000070 /* CEFREstimator.swift */; };
+		8A2100000000000000000073 /* CaptionParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000072 /* CaptionParser.swift */; };
+		8A2100000000000000000075 /* DailyPlanEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000074 /* DailyPlanEngine.swift */; };
+		8A2100000000000000000077 /* GermanAlbanianLexicon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000076 /* GermanAlbanianLexicon.swift */; };
+		8A2100000000000000000079 /* LessonEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000078 /* LessonEngine.swift */; };
+		8A210000000000000000007B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000007A /* Models.swift */; };
+		8A210000000000000000007D /* PersistenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000007C /* PersistenceStore.swift */; };
+		8A210000000000000000007F /* VideoURLParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000007E /* VideoURLParser.swift */; };
+		8A2100000000000000000081 /* AppleTranslationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000080 /* AppleTranslationView.swift */; };
+		8A2100000000000000000083 /* OnDeviceSpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000082 /* OnDeviceSpeechService.swift */; };
+		8A2100000000000000000085 /* OnDeviceTranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000084 /* OnDeviceTranslationService.swift */; };
+		8A2100000000000000000087 /* OnDeviceTutorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000086 /* OnDeviceTutorService.swift */; };
+		8A2100000000000000000089 /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000088 /* BrowserView.swift */; };
+		8A210000000000000000008B /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000008A /* DiscoverView.swift */; };
+		8A210000000000000000008D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000008C /* HomeView.swift */; };
+		8A210000000000000000008F /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000008E /* LibraryView.swift */; };
+		8A2100000000000000000091 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000090 /* PlanView.swift */; };
+		8A2100000000000000000093 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000092 /* PracticeView.swift */; };
+		8A2100000000000000000095 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000094 /* RootView.swift */; };
+		8A2100000000000000000097 /* AppVersionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000096 /* AppVersionTests.swift */; };
+		8A2100000000000000000099 /* CEFREstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000098 /* CEFREstimatorTests.swift */; };
+		8A210000000000000000009B /* CaptionParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000009A /* CaptionParserTests.swift */; };
+		8A210000000000000000009D /* DailyPlanAndVideoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000009C /* DailyPlanAndVideoTests.swift */; };
+		8A210000000000000000009F /* DifficultyAdaptationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000009E /* DifficultyAdaptationTests.swift */; };
+		8A21000000000000000000A1 /* LessonProgressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A21000000000000000000A0 /* LessonProgressionTests.swift */; };
+		8A21000000000000000000A3 /* ProgressPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A21000000000000000000A2 /* ProgressPersistenceTests.swift */; };
+		8A210000000000000000000E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000000D /* Assets.xcassets */; };
+		8A2100000000000000000010 /* BeimBaecker.vtt in Resources */ = {isa = PBXBuildFile; fileRef = 8A210000000000000000000F /* BeimBaecker.vtt */; };
+		8A2100000000000000000012 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8A2100000000000000000011 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		8A1A00000000000000000019 /* PBXContainerItemProxy */ = {
@@ -17,42 +55,69 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		8A2100000000000000000064 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		8A2100000000000000000066 /* GermanTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GermanTranslatorApp.swift; sourceTree = "<group>"; };
+		8A2100000000000000000068 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		8A210000000000000000006A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		8A210000000000000000006C /* AppVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersion.swift; sourceTree = "<group>"; };
+		8A210000000000000000006E /* BundledLesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledLesson.swift; sourceTree = "<group>"; };
+		8A2100000000000000000070 /* CEFREstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CEFREstimator.swift; sourceTree = "<group>"; };
+		8A2100000000000000000072 /* CaptionParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionParser.swift; sourceTree = "<group>"; };
+		8A2100000000000000000074 /* DailyPlanEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyPlanEngine.swift; sourceTree = "<group>"; };
+		8A2100000000000000000076 /* GermanAlbanianLexicon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GermanAlbanianLexicon.swift; sourceTree = "<group>"; };
+		8A2100000000000000000078 /* LessonEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonEngine.swift; sourceTree = "<group>"; };
+		8A210000000000000000007A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		8A210000000000000000007C /* PersistenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceStore.swift; sourceTree = "<group>"; };
+		8A210000000000000000007E /* VideoURLParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoURLParser.swift; sourceTree = "<group>"; };
+		8A2100000000000000000080 /* AppleTranslationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleTranslationView.swift; sourceTree = "<group>"; };
+		8A2100000000000000000082 /* OnDeviceSpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceSpeechService.swift; sourceTree = "<group>"; };
+		8A2100000000000000000084 /* OnDeviceTranslationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceTranslationService.swift; sourceTree = "<group>"; };
+		8A2100000000000000000086 /* OnDeviceTutorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceTutorService.swift; sourceTree = "<group>"; };
+		8A2100000000000000000088 /* BrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserView.swift; sourceTree = "<group>"; };
+		8A210000000000000000008A /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		8A210000000000000000008C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		8A210000000000000000008E /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		8A2100000000000000000090 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
+		8A2100000000000000000092 /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
+		8A2100000000000000000094 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		8A2100000000000000000096 /* AppVersionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersionTests.swift; sourceTree = "<group>"; };
+		8A2100000000000000000098 /* CEFREstimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CEFREstimatorTests.swift; sourceTree = "<group>"; };
+		8A210000000000000000009A /* CaptionParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionParserTests.swift; sourceTree = "<group>"; };
+		8A210000000000000000009C /* DailyPlanAndVideoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyPlanAndVideoTests.swift; sourceTree = "<group>"; };
+		8A210000000000000000009E /* DifficultyAdaptationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DifficultyAdaptationTests.swift; sourceTree = "<group>"; };
+		8A21000000000000000000A0 /* LessonProgressionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonProgressionTests.swift; sourceTree = "<group>"; };
+		8A21000000000000000000A2 /* ProgressPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressPersistenceTests.swift; sourceTree = "<group>"; };
+		8A210000000000000000000D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8A210000000000000000000F /* BeimBaecker.vtt */ = {isa = PBXFileReference; lastKnownFileType = text; path = BeimBaecker.vtt; sourceTree = "<group>"; };
+		8A2100000000000000000011 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8A2100000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8A1A00000000000000000004 /* GermanTranslator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GermanTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A1A00000000000000000005 /* GermanTranslatorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GermanTranslatorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		8A1A00000000000000000013 /* Exceptions for "GermanTranslator" folder in "GermanTranslator" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
+/* Begin PBXFrameworksBuildPhase section */
+		8A2100000000000000000009 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
-			target = 8A1A00000000000000000002 /* GermanTranslator */;
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		8A1A00000000000000000006 /* GermanTranslator */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				8A1A00000000000000000013 /* Exceptions for "GermanTranslator" folder in "GermanTranslator" target */,
+		8A210000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
-			path = GermanTranslator;
-			sourceTree = "<group>";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8A1A00000000000000000007 /* GermanTranslatorTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = GermanTranslatorTests;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		8A1A00000000000000000011 = {
 			isa = PBXGroup;
 			children = (
-				8A1A00000000000000000006 /* GermanTranslator */,
-				8A1A00000000000000000007 /* GermanTranslatorTests */,
+				8A2100000000000000000001 /* GermanTranslator */,
+				8A2100000000000000000007 /* GermanTranslatorTests */,
 				8A1A00000000000000000012 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -66,6 +131,96 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		8A2100000000000000000001 /* GermanTranslator */ = {
+			isa = PBXGroup;
+			children = (
+				8A2100000000000000000002 /* App */,
+				8A2100000000000000000003 /* Core */,
+				8A2100000000000000000004 /* Services */,
+				8A2100000000000000000005 /* Views */,
+				8A2100000000000000000006 /* Resources */,
+				8A210000000000000000000D /* Assets.xcassets */,
+				8A2100000000000000000011 /* PrivacyInfo.xcprivacy */,
+				8A2100000000000000000013 /* Info.plist */,
+			);
+			path = GermanTranslator;
+			sourceTree = "<group>";
+		};
+		8A2100000000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8A2100000000000000000064 /* AppStore.swift */,
+				8A2100000000000000000066 /* GermanTranslatorApp.swift */,
+				8A2100000000000000000068 /* L10n.swift */,
+				8A210000000000000000006A /* Theme.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8A2100000000000000000003 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				8A210000000000000000006C /* AppVersion.swift */,
+				8A210000000000000000006E /* BundledLesson.swift */,
+				8A2100000000000000000070 /* CEFREstimator.swift */,
+				8A2100000000000000000072 /* CaptionParser.swift */,
+				8A2100000000000000000074 /* DailyPlanEngine.swift */,
+				8A2100000000000000000076 /* GermanAlbanianLexicon.swift */,
+				8A2100000000000000000078 /* LessonEngine.swift */,
+				8A210000000000000000007A /* Models.swift */,
+				8A210000000000000000007C /* PersistenceStore.swift */,
+				8A210000000000000000007E /* VideoURLParser.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		8A2100000000000000000004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8A2100000000000000000080 /* AppleTranslationView.swift */,
+				8A2100000000000000000082 /* OnDeviceSpeechService.swift */,
+				8A2100000000000000000084 /* OnDeviceTranslationService.swift */,
+				8A2100000000000000000086 /* OnDeviceTutorService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8A2100000000000000000005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8A2100000000000000000088 /* BrowserView.swift */,
+				8A210000000000000000008A /* DiscoverView.swift */,
+				8A210000000000000000008C /* HomeView.swift */,
+				8A210000000000000000008E /* LibraryView.swift */,
+				8A2100000000000000000090 /* PlanView.swift */,
+				8A2100000000000000000092 /* PracticeView.swift */,
+				8A2100000000000000000094 /* RootView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8A2100000000000000000006 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8A210000000000000000000F /* BeimBaecker.vtt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8A2100000000000000000007 /* GermanTranslatorTests */ = {
+			isa = PBXGroup;
+			children = (
+				8A2100000000000000000096 /* AppVersionTests.swift */,
+				8A2100000000000000000098 /* CEFREstimatorTests.swift */,
+				8A210000000000000000009A /* CaptionParserTests.swift */,
+				8A210000000000000000009C /* DailyPlanAndVideoTests.swift */,
+				8A210000000000000000009E /* DifficultyAdaptationTests.swift */,
+				8A21000000000000000000A0 /* LessonProgressionTests.swift */,
+				8A21000000000000000000A2 /* ProgressPersistenceTests.swift */,
+			);
+			path = GermanTranslatorTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -73,17 +228,15 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8A1A00000000000000000008 /* Build configuration list for PBXNativeTarget "GermanTranslator" */;
 			buildPhases = (
+				8A2100000000000000000008 /* Sources */,
+				8A2100000000000000000009 /* Frameworks */,
+				8A210000000000000000000A /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				8A1A00000000000000000006 /* GermanTranslator */,
-			);
 			name = GermanTranslator;
-			packageProductDependencies = (
-			);
 			productName = GermanTranslator;
 			productReference = 8A1A00000000000000000004 /* GermanTranslator.app */;
 			productType = "com.apple.product-type.application";
@@ -92,18 +245,15 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8A1A00000000000000000009 /* Build configuration list for PBXNativeTarget "GermanTranslatorTests" */;
 			buildPhases = (
+				8A210000000000000000000B /* Sources */,
+				8A210000000000000000000C /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				8A1A00000000000000000020 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				8A1A00000000000000000007 /* GermanTranslatorTests */,
-			);
 			name = GermanTranslatorTests;
-			packageProductDependencies = (
-			);
 			productName = GermanTranslatorTests;
 			productReference = 8A1A00000000000000000005 /* GermanTranslatorTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -128,6 +278,7 @@
 				};
 			};
 			buildConfigurationList = 8A1A0000000000000000000A /* Build configuration list for PBXProject "GermanTranslator" */;
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = sq;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -136,8 +287,6 @@
 				Base,
 			);
 			mainGroup = 8A1A00000000000000000011;
-			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			productRefGroup = 8A1A00000000000000000012 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -147,6 +296,68 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8A210000000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A210000000000000000000E /* Assets.xcassets in Resources */,
+				8A2100000000000000000010 /* BeimBaecker.vtt in Resources */,
+				8A2100000000000000000012 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8A2100000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A2100000000000000000065 /* AppStore.swift in Sources */,
+				8A2100000000000000000067 /* GermanTranslatorApp.swift in Sources */,
+				8A2100000000000000000069 /* L10n.swift in Sources */,
+				8A210000000000000000006B /* Theme.swift in Sources */,
+				8A210000000000000000006D /* AppVersion.swift in Sources */,
+				8A210000000000000000006F /* BundledLesson.swift in Sources */,
+				8A2100000000000000000071 /* CEFREstimator.swift in Sources */,
+				8A2100000000000000000073 /* CaptionParser.swift in Sources */,
+				8A2100000000000000000075 /* DailyPlanEngine.swift in Sources */,
+				8A2100000000000000000077 /* GermanAlbanianLexicon.swift in Sources */,
+				8A2100000000000000000079 /* LessonEngine.swift in Sources */,
+				8A210000000000000000007B /* Models.swift in Sources */,
+				8A210000000000000000007D /* PersistenceStore.swift in Sources */,
+				8A210000000000000000007F /* VideoURLParser.swift in Sources */,
+				8A2100000000000000000081 /* AppleTranslationView.swift in Sources */,
+				8A2100000000000000000083 /* OnDeviceSpeechService.swift in Sources */,
+				8A2100000000000000000085 /* OnDeviceTranslationService.swift in Sources */,
+				8A2100000000000000000087 /* OnDeviceTutorService.swift in Sources */,
+				8A2100000000000000000089 /* BrowserView.swift in Sources */,
+				8A210000000000000000008B /* DiscoverView.swift in Sources */,
+				8A210000000000000000008D /* HomeView.swift in Sources */,
+				8A210000000000000000008F /* LibraryView.swift in Sources */,
+				8A2100000000000000000091 /* PlanView.swift in Sources */,
+				8A2100000000000000000093 /* PracticeView.swift in Sources */,
+				8A2100000000000000000095 /* RootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A210000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A2100000000000000000097 /* AppVersionTests.swift in Sources */,
+				8A2100000000000000000099 /* CEFREstimatorTests.swift in Sources */,
+				8A210000000000000000009B /* CaptionParserTests.swift in Sources */,
+				8A210000000000000000009D /* DailyPlanAndVideoTests.swift in Sources */,
+				8A210000000000000000009F /* DifficultyAdaptationTests.swift in Sources */,
+				8A21000000000000000000A1 /* LessonProgressionTests.swift in Sources */,
+				8A21000000000000000000A3 /* ProgressPersistenceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
 		8A1A00000000000000000020 /* PBXTargetDependency */ = {
@@ -163,7 +374,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -178,6 +389,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ai.elionifrroku.GermanTranslator;
+				PRODUCT_MODULE_NAME = GermanTranslator;
 				PRODUCT_NAME = GermanTranslator;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -194,7 +406,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -209,6 +421,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ai.elionifrroku.GermanTranslator;
+				PRODUCT_MODULE_NAME = GermanTranslator;
 				PRODUCT_NAME = GermanTranslator;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -224,7 +437,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
@@ -243,7 +456,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;

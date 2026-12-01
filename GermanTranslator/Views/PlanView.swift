@@ -58,6 +58,10 @@ struct PlanView: View {
 
             GTCard {
                 Text(L10n.settingsTitle).font(.headline)
+                Text(AppVersion.albanianLine())
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("\(L10n.versionLabel) dhe \(L10n.buildLabel)")
                 Text(L10n.aboutHardware)
                     .font(.footnote)
             }
