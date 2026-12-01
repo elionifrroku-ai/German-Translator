@@ -68,6 +68,8 @@ Pre-push scan of files and commit history: no credentials, API keys, personal me
 
 History was not rewritten. Local branches: `main` (minimal README only) and `cursor/german-translator-ios-50c4` (app).
 
+**Pull request:** not opened yet. The GitHub repository exists and is empty. This cloud agent can read it as the repo owner, but `git push` as `cursor[bot]` returns 403, and Cursor `RequestAccess` for this run does not include `elionifrroku-ai/German-Translator`. After that grant, push `main` then `cursor/german-translator-ios-50c4` and open the PR.
+
 ## Checks that remain pending
 
 Run these on a Mac / supported iPhone in **airplane mode** before App Store submission:
